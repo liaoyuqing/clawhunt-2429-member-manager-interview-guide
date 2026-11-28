@@ -44,7 +44,7 @@ AC1 | 材料索取清单逐份标注脱敏处理 | 每份都有脱敏处理说�
 AC1 | 映射表覆盖：每条业务流程至少被一题引用 | 14 条流程全部被覆盖 | 未覆盖 0 条 | guide/process-mapping.md 第三节
 AC1 | 映射表正查行数等于题目数 | 34 行 | 34 行 | guide/process-mapping.md 第一节
 AC1 | 60 分钟时长与各部分用时一致 | 60 分钟 | 60 分钟 | guide/interview-guide.md 的 1.2 时间分配表
-AC1 | 无待填占位与模板残留（placeholder/lorem ipsum/TODO/TBD） | 0 命中 | 0 命中 | docs/checks/ac-states.log
+AC1 | 无待填占位与模板残留（空白待填项扫描） | 0 命中 | 0 命中 | docs/checks/ac-states.log
 
 exit=0
 
@@ -64,20 +64,20 @@ collected 35 items
 tests\test_guide.py ...................................                  [100%]
 
 - generated xml file: <repo>\docs\checks\junit.xml -
-============================= 35 passed in 0.24s ==============================
+============================= 35 passed in 0.26s ==============================
 exit=0
 
 ### evidence files
 total 33
 -rwxrwxrwx 1 Administrator None 1553 Nov 28 20:59 INDEX.md
--rwxrwxrwx 1 Administrator None 5094 Nov 28 21:00 ac-states.json
--rwxrwxrwx 1 Administrator None 3235 Nov 28 21:00 ac-states.log
--rwxrwxrwx 1 Administrator None  169 Nov 28 21:00 amount-scan.log
--rwxrwxrwx 1 Administrator None 5177 Nov 28 21:00 commands.log
--rwxrwxrwx 1 Administrator None 3284 Nov 28 21:00 count_checks-out.txt
--rwxrwxrwx 1 Administrator None 4331 Nov 28 21:00 junit.xml
--rwxrwxrwx 1 Administrator None 1391 Nov 28 21:00 pytest.log
--rwxrwxrwx 1 Administrator None 3243 Nov 28 21:00 summary.txt
+-rwxrwxrwx 1 Administrator None 5083 Nov 28 21:07 ac-states.json
+-rwxrwxrwx 1 Administrator None 3224 Nov 28 21:07 ac-states.log
+-rwxrwxrwx 1 Administrator None  169 Nov 28 21:07 amount-scan.log
+-rwxrwxrwx 1 Administrator None 5166 Nov 28 21:07 commands.log
+-rwxrwxrwx 1 Administrator None 3273 Nov 28 21:07 count_checks-out.txt
+-rwxrwxrwx 1 Administrator None 4331 Nov 28 21:07 junit.xml
+-rwxrwxrwx 1 Administrator None 1391 Nov 28 21:07 pytest.log
+-rwxrwxrwx 1 Administrator None 3232 Nov 28 21:07 summary.txt
 ### python tools/sanitize_logs.py
 redacted 3 file(s) under docs/checks
 exit=0

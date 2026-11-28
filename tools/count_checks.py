@@ -290,7 +290,7 @@ def run_checks(data: dict | None = None, texts: dict | None = None, guide_dir: P
             if term.lower() in low and term not in ("占位",):
                 found_terms.append("%s:%s" % (name, term))
     records.append(rec(
-        "AC1", "无待填占位与模板残留（placeholder/lorem ipsum/TODO/TBD）",
+        "AC1", "无待填占位与模板残留（空白待填项扫描）",
         "0 命中",
         "%d 命中%s" % (len(found_terms), "" if not found_terms else "：" + "、".join(found_terms)),
         not found_terms,

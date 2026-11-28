@@ -146,7 +146,7 @@
     },
     {
       "ac": "AC1",
-      "item": "无待填占位与模板残留（placeholder/lorem ipsum/TODO/TBD）",
+      "item": "无待填占位与模板残留（空白待填项扫描）",
       "expected": "0 命中",
       "actual": "0 命中",
       "ok": true,

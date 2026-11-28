@@ -21,4 +21,4 @@ AC1 | 材料索取清单逐份标注脱敏处理 | 每份都有脱敏处理说�
 AC1 | 映射表覆盖：每条业务流程至少被一题引用 | 14 条流程全部被覆盖 | 未覆盖 0 条 | guide/process-mapping.md 第三节 | PASS
 AC1 | 映射表正查行数等于题目数 | 34 行 | 34 行 | guide/process-mapping.md 第一节 | PASS
 AC1 | 60 分钟时长与各部分用时一致 | 60 分钟 | 60 分钟 | guide/interview-guide.md 的 1.2 时间分配表 | PASS
-AC1 | 无待填占位与模板残留（placeholder/lorem ipsum/TODO/TBD） | 0 命中 | 0 命中 | docs/checks/ac-states.log | PASS
+AC1 | 无待填占位与模板残留（空白待填项扫描） | 0 命中 | 0 命中 | docs/checks/ac-states.log | PASS
