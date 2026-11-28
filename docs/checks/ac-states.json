@@ -1,0 +1,162 @@
+{
+  "records": [
+    {
+      "ac": "AC1",
+      "item": "题目总数落在 28–38 区间",
+      "expected": "28–38 题",
+      "actual": "34 题",
+      "ok": true,
+      "evidence": "data/questions.json; docs/checks/ac-states.log"
+    },
+    {
+      "ac": "AC1",
+      "item": "部分数量为 7 且编号连续",
+      "expected": "7 个部分（1–7）",
+      "actual": "7 个部分（1、2、3、4、5、6、7）",
+      "ok": true,
+      "evidence": "guide/interview-guide.md 的 1.2 时间分配表"
+    },
+    {
+      "ac": "AC1",
+      "item": "每题都有提问目的、对应业务流程、追问提示",
+      "expected": "34 题全部齐备",
+      "actual": "缺项 0 题",
+      "ok": true,
+      "evidence": "guide/interview-guide.md 每题四段式（题目/目的/流程/追问）"
+    },
+    {
+      "ac": "AC1",
+      "item": "每题追问提示条数至少 2",
+      "expected": "≥2 条/题",
+      "actual": "最少 2 条，合计 72 条",
+      "ok": true,
+      "evidence": "data/questions.json 的 probes 字段"
+    },
+    {
+      "ac": "AC2",
+      "item": "关键事件题数量",
+      "expected": "≥4 题",
+      "actual": "4 题（Q18、Q23、Q24、Q30）",
+      "ok": true,
+      "evidence": "docs/checks/ac-states.log"
+    },
+    {
+      "ac": "AC2",
+      "item": "四类经历全覆盖（成功撮合/撮合失败/会员流失/投诉）",
+      "expected": "四类各 ≥1 题",
+      "actual": "成功撮合=Q23；撮合失败=Q24；会员流失=Q30；投诉=Q18",
+      "ok": true,
+      "evidence": "guide/interview-guide.md 的 Q18/Q23/Q24/Q30"
+    },
+    {
+      "ac": "AC3",
+      "item": "量化题数量",
+      "expected": "≥5 题",
+      "actual": "9 题（Q02、Q03、Q08、Q10、Q12、Q17、Q25、Q26、Q32）",
+      "ok": true,
+      "evidence": "docs/checks/ac-states.log"
+    },
+    {
+      "ac": "AC3",
+      "item": "每道量化题都给出区间选项（≥3 段）",
+      "expected": "每道量化题 ≥3 段区间",
+      "actual": "缺区间 0 题；各题段数：Q02=5、Q03=5、Q08=5、Q10=5、Q12=5、Q17=5、Q25=5、Q26=5、Q32=5",
+      "ok": true,
+      "evidence": "guide/interview-guide.md 各量化题的区间选项块"
+    },
+    {
+      "ac": "AC3",
+      "item": "区间选项在提纲正文中逐题可见",
+      "expected": "9 处区间选项块",
+      "actual": "9 处",
+      "ok": true,
+      "evidence": "guide/interview-guide.md"
+    },
+    {
+      "ac": "AC4",
+      "item": "价格相关题目数量与定位",
+      "expected": "覆盖价格调整规则与审批层级",
+      "actual": "2 题（Q28、Q29）",
+      "ok": true,
+      "evidence": "guide/interview-guide.md 的 Q28/Q29"
+    },
+    {
+      "ac": "AC4",
+      "item": "价格题内不含任何金额字样",
+      "expected": "0 命中",
+      "actual": "0 命中",
+      "ok": true,
+      "evidence": "data/questions.json 的 tags=价格规则题 且 question/probes 无金额"
+    },
+    {
+      "ac": "AC4",
+      "item": "价格题只问规则与权限层级",
+      "expected": "每题至少命中 权限、层级、审批、规则、上报 之一",
+      "actual": "未命中 0 题",
+      "ok": true,
+      "evidence": "data/questions.json 的 tags=价格规则题"
+    },
+    {
+      "ac": "AC4",
+      "item": "全文金额字样扫描（元/万元/货币符号/%/折/外币）",
+      "expected": "0 命中",
+      "actual": "0 命中",
+      "ok": true,
+      "evidence": "docs/checks/amount-scan.log"
+    },
+    {
+      "ac": "AC1",
+      "item": "材料索取清单份数",
+      "expected": "≥8 份",
+      "actual": "12 份（M01、M02、M03、M04、M05、M06、M07、M08、M09、M10、M11、M12）",
+      "ok": true,
+      "evidence": "guide/material-request-list.md"
+    },
+    {
+      "ac": "AC1",
+      "item": "材料索取清单逐份标注脱敏处理",
+      "expected": "每份都有脱敏处理说明",
+      "actual": "缺说明 0 份",
+      "ok": true,
+      "evidence": "guide/material-request-list.md 逐份说明"
+    },
+    {
+      "ac": "AC1",
+      "item": "映射表覆盖：每条业务流程至少被一题引用",
+      "expected": "14 条流程全部被覆盖",
+      "actual": "未覆盖 0 条",
+      "ok": true,
+      "evidence": "guide/process-mapping.md 第三节"
+    },
+    {
+      "ac": "AC1",
+      "item": "映射表正查行数等于题目数",
+      "expected": "34 行",
+      "actual": "34 行",
+      "ok": true,
+      "evidence": "guide/process-mapping.md 第一节"
+    },
+    {
+      "ac": "AC1",
+      "item": "60 分钟时长与各部分用时一致",
+      "expected": "60 分钟",
+      "actual": "60 分钟",
+      "ok": true,
+      "evidence": "guide/interview-guide.md 的 1.2 时间分配表"
+    },
+    {
+      "ac": "AC1",
+      "item": "无待填占位与模板残留（placeholder/lorem ipsum/TODO/TBD）",
+      "expected": "0 命中",
+      "actual": "0 命中",
+      "ok": true,
+      "evidence": "docs/checks/ac-states.log"
+    }
+  ],
+  "summary": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "all_ok": true
+  }
+}
