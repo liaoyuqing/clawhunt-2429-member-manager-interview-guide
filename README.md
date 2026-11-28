@@ -17,7 +17,7 @@
 | `data/questions.json` | 提纲的唯一数据源（题干、目的、流程、追问、区间选项、题型标签） | 34 题 |
 | `tools/generate_guide.py` | 由数据源确定性渲染三份交付物；重复运行输出逐字节一致 | — |
 | `tools/count_checks.py` | 验收自检：输出机器可读 AC 状态日志与统计 | 19 项检查 |
-| `tests/test_guide.py` | pytest 用例：每条 AC 对应用例 + 3 条反向对照 | 24 例 |
+| `tests/test_guide.py` | pytest 用例：每条 AC 对应用例 + 11 条金额写法参数化用例 + 3 条反向对照 | 35 例 |
 | `docs/checks/` | 证据目录：AC 状态日志、金额扫描日志、测试日志、JUnit、命令日志 | 8 个文件 |
 
 ## 2. 依赖与运行环境
@@ -91,8 +91,8 @@ python -m pytest tests -v
 预期输出结尾：
 
 ```
-tests/test_guide.py ........................                             [100%]
-24 passed
+tests/test_guide.py ...................................                  [100%]
+35 passed
 ```
 
 `pytest.ini` 已配置 `--junitxml=docs/checks/junit.xml`，每次运行都会刷新 JUnit 证据。
@@ -118,7 +118,7 @@ bash tools/run_all_checks.sh
 | 业务流程条数 | 14 条，全部至少被一题覆盖 | `guide/process-mapping.md` 第三节 |
 | 材料索取清单 | 12 份，逐份带脱敏说明 | `guide/material-request-list.md` |
 | 验收自检项 | 19 项，通过 19 项，失败 0 项 | `docs/checks/ac-states.log` |
-| pytest 用例 | 24 例，通过 24 例，退出码 0 | `docs/checks/pytest.log`、`docs/checks/junit.xml` |
+| pytest 用例 | 35 例，通过 35 例，退出码 0 | `docs/checks/pytest.log`、`docs/checks/junit.xml` |
 | 金额字样扫描 | 0 命中 | `docs/checks/amount-scan.log`（表头 + 0 数据行） |
 | 提纲正文字节数 | 27059 | `python tools/generate_guide.py` 的输出 |
 
@@ -130,21 +130,21 @@ bash tools/run_all_checks.sh
 2. 看 1.2 节时间分配表：7 行分别给出第 1–7 部分的题号区间、题量与建议用时，合计 60 分钟。
 3. 任取一题（例如 Q23），可见四段固定结构：`题目` / `提问目的` / `对应业务流程` / `追问提示`。
 4. 机器可读证据：`docs/checks/ac-states.log` 中 AC1 的 7 行全为 `PASS`，其中「题目总数落在 28–38 区间」实测值 34、「每题都有提问目的、对应业务流程、追问提示」缺项 0 题、「映射表正查行数等于题目数」34 行。
-5. 复跑：`python tools/count_checks.py`，退出码 0。
+5. 复跑：`python tools/count_checks.py`，退出码 0；`python -m pytest tests -k ac1`，7 passed。
 
 ### AC2 · 至少 4 道关键事件题，覆盖成功撮合、撮合失败、会员流失、投诉四种经历
 
 1. 在 `guide/interview-guide.md` 检索「关键事件题」，命中 Q18、Q23、Q24、Q30 四题。
 2. Q23 题干为「请回忆最近一次你觉得最成功的撮合」，Q24 为「再说一次没撮合成的事」，Q30 为「请回忆最近一次会员没有续约」，Q18 为「请回忆最近一次会员投诉」。
 3. 机器可读证据：`docs/checks/ac-states.log` 的 AC2 两行——关键事件题数量 4 题；四类经历全覆盖一行逐类给出题号 `成功撮合=Q23；撮合失败=Q24；会员流失=Q30；投诉=Q18`。
-4. 复跑：`python -m pytest tests -k ac2 -v`，预期 5 passed（1 条数量用例 + 4 条分类参数化用例）。
+4. 复跑：`python -m pytest tests -k ac2`，5 passed（1 条数量用例 + 4 条按经历类型参数化的用例）。
 
 ### AC3 · 至少 5 道量化题，均给出区间选项
 
 1. 在 `guide/interview-guide.md` 检索「**区间选项**」，命中 9 处，分别对应 Q02、Q03、Q08、Q10、Q12、Q17、Q25、Q26、Q32。
 2. 每处都是 5 段区间（A–E），例如 Q02 为 `A. 5 家及以下` 到 `E. 30 家以上`。
 3. 机器可读证据：`docs/checks/ac-states.log` 的 AC3 三行——量化题 9 题；每道量化题 ≥3 段区间一行给出 `Q02=5,Q03=5,Q08=5,Q10=5,Q12=5,Q17=5,Q25=5,Q26=5,Q32=5`，缺区间 0 题；区间选项在正文中可见 9 处。
-4. 复跑：`python -m pytest tests -k ac3 -v`，预期 3 passed。
+4. 复跑：`python -m pytest tests -k ac3`，3 passed。
 
 ### AC4 · 价格相关题目只问规则与权限层级，提纲中不出现具体金额
 
@@ -152,7 +152,7 @@ bash tools/run_all_checks.sh
 2. 1.3 节第 4 条写明操作规则：出现具体数值时访谈员复述为「按你们的分层规则」，记录留空。
 3. 机器可读证据：`docs/checks/ac-states.log` 的 AC4 四行全部 `PASS`，其中「全文金额字样扫描」实测 0 命中；`docs/checks/amount-scan.log` 只有 3 行表头、0 行数据。
 4. 扫描口径：`元`、`万元`、货币符号、百分数 `%`、折扣 `折`、外币；范围覆盖提纲、材料清单、映射表与数据源四个文件。
-5. 复跑：`python -m pytest tests -k ac4 -v`，预期 3 passed；其中 `test_ac4_amount_scanner_actually_catches_amounts` 是反向对照，证明扫描器对「12000 元」「8.5 折」「30%」「￥」都能命中，不是恒空的空壳。
+5. 复跑：`python -m pytest tests -k ac4`，14 passed；其中 11 条参数化用例逐族证明扫描器对中文单位、英文单位、货币代码、符号、百分数、折扣都能命中，`test_ac4_amount_scanner_ignores_amount_free_text` 则断言不含金额的文本 0 命中，两者合起来证明扫描器不是恒空也不是恒真。
 
 ## 6. 反向对照（证明检查能变红）
 
@@ -164,7 +164,7 @@ bash tools/run_all_checks.sh
 | `test_checks_fail_when_a_quant_question_loses_ranges` | 某量化题区间砍到 2 段 | AC3「区间选项（≥3 段）」为 False |
 | `test_checks_fail_when_a_price_question_leaks_an_amount` | 价格题追问里塞入「8.5 折」 | AC4「价格题内不含任何金额字样」为 False |
 
-这三条与其余 21 条一起跑，实测 24 passed。若把 `tools/count_checks.py` 的区间判断改成恒真，这三条会立刻变红。
+这三条与其余 32 条一起跑，实测 35 passed。若把 `tools/count_checks.py` 的区间判断改成恒真，这三条会立刻变红。
 
 ## 7. 仓库结构
 
@@ -183,7 +183,7 @@ bash tools/run_all_checks.sh
 │  ├─ count_checks.py             19 项验收自检 + 证据落盘
 │  ├─ run_all_checks.sh           一条命令复跑全部并记命令日志
 │  └─ sanitize_logs.py            把证据日志里的本机路径与主机名替换为 <repo> / <host>
-├─ tests/test_guide.py            24 条 pytest 用例（含 3 条反向对照）
+├─ tests/test_guide.py            35 条 pytest 用例（含 11 条金额写法参数化与 3 条反向对照）
 └─ docs/checks/                   证据目录（文本，平台可直接读）
    ├─ ac-states.log               AC 状态日志，字段：AC编号 | 状态项 | 期望值 | 实测值 | 证据文件 | 结果
    ├─ ac-states.json              同一批检查的 JSON 版（供程序消费）

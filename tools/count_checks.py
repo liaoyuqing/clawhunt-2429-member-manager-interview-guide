@@ -36,12 +36,20 @@ EVENT_TOPICS = {
 }
 
 AMOUNT_PATTERNS = [
+    # 中文单位与中文外币
     (r"\d+(?:\.\d+)?\s*元", "人民币金额（元）"),
-    (r"[\$￥¥]\s*\d", "货币符号加数字"),
     (r"\d+(?:\.\d+)?\s*万元", "万元金额"),
-    (r"\d+(?:\.\d+)?\s*%", "百分数"),
+    (r"\d+(?:\.\d+)?\s*千元", "千元金额"),
+    (r"\d+(?:\.\d+)?\s*(?:万)?\s*(?:美元|欧元|日元|港币)", "外币金额中文"),
+    # 符号与百分数（含全角）
+    (r"[\$￥¥€£]\s*\d", "货币符号加数字"),
+    (r"\d+(?:\.\d+)?\s*[%％]", "百分数"),
+    (r"\d+(?:\.\d+)?\s*[pP]ercent", "百分数英文"),
     (r"\d+(?:\.\d+)?\s*折", "折扣数"),
-    (r"\d+(?:\.\d+)?\s*(?:万)?\s*(?:美元|美元整|欧元|日元)", "外币金额"),
+    # 英文与外币代码（防绕过：RMB / CNY / USD / percent / dollars）
+    (r"(?:RMB|CNY|USD|EUR|GBP|JPY|HKD)\s*\d", "外币代码加数字"),
+    (r"\d+(?:\.\d+)?\s*(?:RMB|CNY|USD|EUR|GBP|JPY|HKD)\b", "数字加外币代码"),
+    (r"\d+(?:\.\d+)?\s*(?:dollars?|yuan|cents?|euros?)\b", "外币单位英文"),
 ]
 
 FORBIDDEN_TERMS = ["placeholder", "lorem ipsum", "TODO", "TBD", "占位"]
@@ -223,7 +231,7 @@ def run_checks(data: dict | None = None, texts: dict | None = None, guide_dir: P
         hits.extend(scan_amounts(text, name))
     hits.extend(scan_amounts(DATA_PATH.read_text(encoding="utf-8"), "data/questions.json"))
     records.append(rec(
-        "AC4", "全文金额字样扫描（元/万元/货币符号/%/折/外币）",
+        "AC4", "全文金额字样扫描（中文单位/英文单位/货币代码/符号/百分数/折扣）",
         "0 命中",
         "%d 命中%s" % (len(hits), "" if not hits else "：" + "；".join(
             "%s:L%d %s(%s)" % (h["source"], h["line"], h["match"], h["label"]) for h in hits[:8])),

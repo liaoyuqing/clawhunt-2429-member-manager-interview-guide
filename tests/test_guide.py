@@ -130,12 +130,26 @@ def test_ac4_no_amount_pattern_in_any_deliverable(texts):
     assert hits == [], hits
 
 
-def test_ac4_amount_scanner_actually_catches_amounts():
-    assert cc.scan_amounts("年费 12000 元", "probe")
-    assert cc.scan_amounts("折扣 8.5 折", "probe")
-    assert cc.scan_amounts("约 30% 的会员", "probe")
-    assert cc.scan_amounts("￥ 5,000", "probe")
+@pytest.mark.parametrize("sample", [
+    "年费 12000 元",
+    "折扣 8.5 折",
+    "约 30% 的会员",
+    "约 30 percent 的会员",
+    "￥ 5,000",
+    "RMB 12000",
+    "12000 USD",
+    "12000 dollars",
+    "服务费 3 万元",
+    "押金 5 千元",
+    "押金 12000 港币",
+])
+def test_ac4_amount_scanner_catches_each_amount_family(sample):
+    assert cc.scan_amounts(sample, "probe"), sample
+
+
+def test_ac4_amount_scanner_ignores_amount_free_text():
     assert cc.scan_amounts("没有金额的一段话", "probe") == []
+    assert cc.scan_amounts("价格与条款调整只问规则与审批层级，不记录数值", "probe") == []
 
 
 # ---------- overall evidence log --------------------------------------------

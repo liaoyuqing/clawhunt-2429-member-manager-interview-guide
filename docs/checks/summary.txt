@@ -30,7 +30,7 @@ AC3 | 区间选项在提纲正文中逐题可见 | 9 处区间选项块 | 9 处 
 AC4 | 价格相关题目数量与定位 | 覆盖价格调整规则与审批层级 | 2 题（Q28、Q29） | guide/interview-guide.md 的 Q28/Q29
 AC4 | 价格题内不含任何金额字样 | 0 命中 | 0 命中 | data/questions.json 的 tags=价格规则题 且 question/probes 无金额
 AC4 | 价格题只问规则与权限层级 | 每题至少命中 权限、层级、审批、规则、上报 之一 | 未命中 0 题 | data/questions.json 的 tags=价格规则题
-AC4 | 全文金额字样扫描（元/万元/货币符号/%/折/外币） | 0 命中 | 0 命中 | docs/checks/amount-scan.log
+AC4 | 全文金额字样扫描（中文单位/英文单位/货币代码/符号/百分数/折扣） | 0 命中 | 0 命中 | docs/checks/amount-scan.log
 AC1 | 材料索取清单份数 | ≥8 份 | 12 份（M01、M02、M03、M04、M05、M06、M07、M08、M09、M10、M11、M12） | guide/material-request-list.md
 AC1 | 材料索取清单逐份标注脱敏处理 | 每份都有脱敏处理说明 | 缺说明 0 份 | guide/material-request-list.md 逐份说明
 AC1 | 映射表覆盖：每条业务流程至少被一题引用 | 14 条流程全部被覆盖 | 未覆盖 0 条 | guide/process-mapping.md 第三节
