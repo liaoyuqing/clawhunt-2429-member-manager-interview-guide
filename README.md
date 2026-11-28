@@ -104,6 +104,7 @@ bash tools/run_all_checks.sh
 ```
 
 预期退出码 0；命令与输出逐条记入 `docs/checks/commands.log`，测试输出记入 `docs/checks/pytest.log`。
+脚本最后会调用 `tools/sanitize_logs.py`，把日志里出现的本机绝对路径与主机名换成 `<repo>` 与 `<host>`，保证仓库不含本机路径。
 
 ## 4. 实测数字（本仓库最后一次运行的原始值）
 
@@ -180,7 +181,8 @@ bash tools/run_all_checks.sh
 ├─ tools/
 │  ├─ generate_guide.py           确定性渲染三份交付物
 │  ├─ count_checks.py             19 项验收自检 + 证据落盘
-│  └─ run_all_checks.sh           一条命令复跑全部并记命令日志
+│  ├─ run_all_checks.sh           一条命令复跑全部并记命令日志
+│  └─ sanitize_logs.py            把证据日志里的本机路径与主机名替换为 <repo> / <host>
 ├─ tests/test_guide.py            24 条 pytest 用例（含 3 条反向对照）
 └─ docs/checks/                   证据目录（文本，平台可直接读）
    ├─ ac-states.log               AC 状态日志，字段：AC编号 | 状态项 | 期望值 | 实测值 | 证据文件 | 结果
